@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/clientes.css">
+    <link rel="stylesheet" href="../css/normalize.css">
+    <title>Formulario de Carga de Clientes</title>
+
+</head>
+
+<body>
+
+
+    <header class="header">
+        <h1 class="header__titulo">REGISTRO DE CLIENTES</h1>
+    </header>
+
+    <button class="agregarCliente" id="agregarCliente">+ AGREGAR CLIENTE</button>
+
+    <main class="contenedorFormulario" id="formulario">
+        <button type="button" id="cerrarFormulario" class="formularioCliente_botonCerrar">&times;</button>
+        <form id="clientForm" class="formularioCliente" novalidate>
+            <!-- SECCIÓN DE IDENTIFICACIÓN -->
+            <section class="formularioCliente_seccion">
+                <h2 class="formularioCliente_seccionTitulo">1. Identificación</h2>
+                <div class="formularioCliente_campo">
+                    <label for="nombre" class="formularioCliente_etiqueta">Nombre de Contacto</label>
+                    <input type="text" id="nombre" name="nombre" class="formularioCliente_entrada"
+                        placeholder="Ej: Juan Pérez (persona de contacto)" required>
+                </div>
+
+                <div class="formularioCliente_campo">
+                    <label class="formularioCliente_etiqueta">Identificador de Cliente</label>
+                    <span id="identificador_cliente" class="formularioCliente_identificador"></span>
+                </div>
+
+
+
+
+
+                <div class="formularioCliente_campo">
+                    <label for="nombre" class="formularioCliente_etiqueta">Condición del cliente</label>
+                    <div class="clientebuttons">
+                        <div class="clienteitems">
+                            <button type="button" class="clienteitem">Responsable Inscripto</button>
+                            <div class="cliente__contenido">
+                                <input class="inputcondicion" type="text" name="condicion_nombre_ri"
+                                    id="responsableInscriptoInput" placeholder="Nombre o razon social">
+                                <input class="inputcondicion" type="text" name="condicion_cuit_ri"
+                                    id="responsableInscriptoInput2" placeholder="Ingresar CUIT">
+                            </div>
+                        </div>
+                        <div class="clienteitems">
+                            <button type="button" class="clienteitem">Monotributista</button>
+                            <div class="cliente__contenido">
+                                <input class="inputcondicion" type="text" name="condicion_nombre_mono"
+                                    id="monotributistaInput" placeholder="Nombre o Razón Social">
+                                <input class="inputcondicion" type="text" name="condicion_cuit_mono"
+                                    id="monotributistaInput2" placeholder="Ingresar CUIT">
+                            </div>
+                        </div>
+                        <div class="clienteitems">
+                            <button type="button" class="clienteitem">Consumidor final</button>
+                            <div class="cliente__contenido">
+                                <input class="inputcondicion" type="text" name="condicion_dni_cf"
+                                    id="consumidorFinalInput" placeholder="Ingresar DNI">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
+
+            </section>
+            <!-- SECCIÓN DE CONTACTO -->
+            <section class="formularioCliente_seccion">
+                <h2 class="formularioCliente_seccionTitulo">2. Contacto</h2>
+                <div class="formularioCliente_campo">
+                    <label for="telefono_movil" class="formularioCliente_etiqueta">Teléfono Móvil (WhatsApp)<span
+                            class="formularioCliente_etiqueta__opcional"></span></label>
+                    <input type="tel" id="telefono_movil" name="telefono_movil" class="formularioCliente_entrada"
+                        placeholder="Ej: 3811234567">
+                </div>
+                <div class="formularioCliente_campo">
+                    <label for="telefono_fijo" class="formularioCliente_etiqueta">Teléfono Fijo<span
+                            class="formularioCliente_etiqueta__opcional"></span></label>
+                    <input type="tel" id="telefono_fijo" name="telefono_fijo" class="formularioCliente_entrada"
+                        placeholder="Contacto alternativo">
+                </div>
+                <div class="formularioCliente_campo">
+                    <label for="email" class="formularioCliente_etiqueta">Correo Electrónico (Email)<span
+                            class="formularioCliente_etiqueta__opcional"></span></label>
+                    <input type="email" id="email" name="email" class="formularioCliente_entrada"
+                        placeholder="ejemplo@correo.com">
+                </div>
+
+                <!-- Contenedor para redes sociales dinámicas -->
+                <div id="redes_sociales_contenedor">
+                    <div class="formularioCliente_campo">
+                        <label for="red_social_1" class="formularioCliente_etiqueta">Red Social (opcional)</label>
+                        <input type="text" id="red_social_1" name="red_social" class="formularioCliente_entrada"
+                            placeholder="Ej: @usuario en Instagram, /usuario en Facebook">
+                    </div>
+                </div>
+                <button type="button" id="agregar_red_social" class="formularioCliente_boton--secundario">Agregar otra
+                    red social</button>
+            </section>
+            <!-- SECCIÓN DE ENVÍO -->
+            <section class="formularioCliente_seccion">
+                <h2 class="formularioCliente_seccionTitulo">3. Datos de Envío</h2>
+                <div class="formularioCliente_campo">
+                    <label for="direccion" class="formularioCliente_etiqueta">Dirección (Calle y número)<span
+                            class="formularioCliente_etiqueta__opcional"></span></label>
+                    <input type="text" id="direccion" name="direccion" class="formularioCliente_entrada"
+                        placeholder="Ej: Av. Aconquija 1234">
+                </div>
+                <div class="formularioCliente_campo">
+                    <label for="codigo_postal" class="formularioCliente_etiqueta">Código Postal<span
+                            class="formularioCliente_etiqueta__opcional"></span></label>
+                    <input type="text" id="codigo_postal" name="codigo_postal" class="formularioCliente_entrada"
+                        placeholder="Ej: 4000">
+                </div>
+                <div class="formularioCliente_campo">
+                    <label for="ubicacion_link" class="formularioCliente_etiqueta">Link de Ubicación (Google Maps)<span
+                            class="formularioCliente_etiqueta__opcional"></span></label>
+                    <input type="url" id="ubicacion_link" name="ubicacion_link" class="formularioCliente_entrada"
+                        placeholder="Pegue aquí el enlace de la ubicación exacta">
+                </div>
+                <div class="formularioCliente_campo">
+                    <label for="referencias" class="formularioCliente_etiqueta">Referencias / Pistas para el
+                        Repartidor<span class="formularioCliente_etiqueta__opcional"></span></label>
+                    <textarea id="referencias" name="referencias" class="formularioCliente_areatexto"
+                        placeholder="Ej: Portón verde, al lado del kiosco, preguntar por..."></textarea>
+                </div>
+            </section>
+            <div class="formularioCliente_botonContenedor">
+                <button type="submit" class="formularioCliente_boton">Cargar Cliente</button>
+            </div>
+        </form>
+    </main>
+
+    <!-- Contenedor para la lista de clientes -->
+    <section class="listaClientesContenedor" id="listaClientes">
+        <div class="listaClientes_encabezado">
+            <h2 class="listaClientes_titulo">Clientes Registrados</h2>
+            <div class="listaClientes_busqueda">
+                <input type="text" id="busquedaClientes" class="listaClientes_input"
+                    placeholder="Buscar clientes por nombre...">
+            </div>
+        </div>
+    </section>
+
+    <!-- Librerías externas -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- Scripts locales -->
+    <script src="../js/pdf.js"></script>
+
+    <!-- Notificación global -->
+    <div id="notificacion"></div>
+
+
+    <div class="espacio"></div>
+
+
+    <footer class="footer">
+        <div class="footer_contenido">
+            <div class="footer_logo">
+            </div>
+            <p class="footer_texto">Sistema de Gestión de Clientes - Todos los derechos reservados</p>
+            <div class="footer_info">
+                <span class="footer_version">v2.0</span>
+                <span class="footer_separador">•</span>
+                <span class="footer_ano">2025</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/clientes.js"></script>
+</body>
+
+</html>

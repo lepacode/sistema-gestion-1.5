@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fechas de Vencimiento</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+        :root {
+            --fuente-principal: 'Poppins', sans-serif;
+            --color-primario: #2196F3;
+            --color-secundario: #1976D2;
+            --color-claro: #64B5F6;
+            --color-texto: #333;
+            --color-gris: #666;
+            --borde-gris: #ccc;
+            --color-alerta: #ff9800;
+            --color-alerta-fondo: #fff3e0;
+            --color-urgente: #d32f2f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--fuente-principal);
+            background-color: #f5f5f5;
+            color: var(--color-texto);
+            font-size: clamp(0.9rem, 2vw, 1rem);
+        }
+
+        .encabezado {
+            background: linear-gradient(135deg, var(--color-secundario) 0%, var(--color-primario) 50%, var(--color-claro) 100%);
+            color: white;
+            padding: 1.5em 1em;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .encabezado__contenedor {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: clamp(280px, 90%, 900px);
+            margin: 0 auto;
+        }
+
+        .encabezado__boton {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            padding: 0.6em 1.2em;
+            border-radius: 5px;
+            font-family: var(--fuente-principal);
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .encabezado__boton:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.8);
+        }
+
+        .encabezado__titulo {
+            font-size: clamp(1rem, 3vw, 1.4rem);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .principal {
+            width: clamp(280px, 90%, 900px);
+            margin: 2em auto;
+            padding: 0 1em;
+        }
+
+        .producto {
+            background: white;
+            padding: 1.5em 1.2em;
+            border-bottom: 1px solid var(--borde-gris);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .producto:hover {
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .producto__titulo {
+            font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+            font-weight: 600;
+            color: var(--color-texto);
+            margin-bottom: 0.8em;
+        }
+
+        .producto__detalles {
+            display: flex;
+            gap: 1.5em;
+            flex-wrap: wrap;
+            color: var(--color-gris);
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
+        }
+
+        .producto__info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3em;
+        }
+
+        .producto__etiqueta {
+            font-weight: 500;
+            color: var(--color-texto);
+        }
+
+        .producto__valor {
+            color: var(--color-gris);
+        }
+
+        .producto__vencimiento {
+            color: var(--color-alerta);
+            font-weight: 600;
+        }
+
+        .producto__vencimiento__urgente {
+            color: var(--color-urgente);
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="encabezado">
+        <div class="encabezado__contenedor">
+            <a href="stock.html" class="encabezado__boton">← Volver a Stock</a>
+            <h1 class="encabezado__titulo">Fechas de Vencimiento</h1>
+        </div>
+    </header>
+
+    <main class="principal">
+        <!-- El contenido se generará dinámicamente -->
+    </main>
+
+    <script src="../js/vencimientos.js"></script>
+</body>
+
+</html>

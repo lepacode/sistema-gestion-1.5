@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/proveedores.css">
+    <title>Gestión de Proveedores</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+    <header class="cabecera">
+        <h1 class="titulo-principal">Gestión de Proveedores</h1>
+        <div class="controles">
+            <div class="filtro">
+                <label for="filtro-nombre" class="filtro__label">Buscar por nombre</label>
+                <input type="text" id="filtro-nombre" class="filtro__input" placeholder="Ej: Distribuidora ABC">
+            </div>
+            <div class="filtro">
+                <label for="filtro-productos" class="filtro__label">Buscar por productos</label>
+                <input type="text" id="filtro-productos" class="filtro__input" placeholder="Ej: gaseosas, jugos">
+            </div>
+            <button id="boton-agregar" class="boton boton--agregar">Agregar proveedor</button>
+        </div>
+    </header>
+
+    <main>
+        <section id="listado-proveedores" class="listado-proveedores">
+            <!-- Las tarjetas de proveedores se generarán aquí -->
+        </section>
+    </main>
+
+    <div id="modal-overlay" class="modal-overlay" aria-labelledby="modal-titulo" role="dialog" aria-modal="true">
+        <div class="modal">
+            <header class="modal__encabezado">
+                <h2 id="modal-titulo" class="modal__titulo">Agregar Proveedor</h2>
+                <button id="boton-cerrar-modal" class="boton-cerrar">&times;</button>
+            </header>
+            <form id="formulario-proveedor" class="modal__cuerpo">
+                <div class="formulario__grupo">
+                    <label for="nombre-proveedor" class="formulario__label">Nombre del Proveedor</label>
+                    <input type="text" id="nombre-proveedor" class="formulario__input" required>
+                </div>
+                <div class="formulario__grupo">
+                    <label for="direccion-proveedor" class="formulario__label">Dirección</label>
+                    <input type="text" id="direccion-proveedor" class="formulario__input"
+                        placeholder="Calle, número, ciudad">
+                </div>
+                <div class="formulario__grupo">
+                    <label for="cuit-proveedor" class="formulario__label">CUIT</label>
+                    <input type="text" id="cuit-proveedor" class="formulario__input" placeholder="Ej: 20-12345678-9"
+                        pattern="\d{2}-\d{8}-\d{1}">
+                </div>
+                <div class="formulario__grupo">
+                    <label for="telefono-proveedor" class="formulario__label">Teléfono (WhatsApp)</label>
+                    <input type="tel" id="telefono-proveedor" class="formulario__input" placeholder="Solo números"
+                        pattern="[0-9]+">
+                </div>
+                <div class="formulario__grupo">
+                    <label for="productos-proveedor" class="formulario__label">Productos que provee</label>
+                    <textarea id="productos-proveedor" class="formulario__input" rows="3"
+                        placeholder="Ej: jugos, gaseosas, fideos"></textarea>
+                </div>
+            </form>
+            <footer class="modal__pie">
+                <button id="boton-cancelar" type="button" class="boton boton--cancelar">Cancelar</button>
+                <button id="boton-aceptar" type="submit" form="formulario-proveedor" class="boton">Aceptar</button>
+            </footer>
+        </div>
+    </div>
+
+    <div id="confirm-modal-overlay" class="modal-overlay" role="dialog" aria-modal="true">
+        <div class="confirm-modal">
+            <div class="confirm-modal__cuerpo">
+                <h2 id="confirm-modal-titulo" class="confirm-modal__titulo">Confirmar Eliminación</h2>
+                <p id="confirm-modal-mensaje"></p>
+            </div>
+            <footer class="modal__pie">
+                <button id="confirm-modal-cancelar" class="boton boton--cancelar">Cancelar</button>
+                <button id="confirm-modal-aceptar" class="boton boton--eliminar">Eliminar</button>
+            </footer>
+        </div>
+    </div>
+
+    <div id="notificacion" class="notificacion">Proveedor guardado exitosamente</div>
+
+
+    <script src="../js/proveedores.js"></script>
+</body>
+
+</html>

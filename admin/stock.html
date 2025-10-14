@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/stock.css">
+    <link rel="stylesheet" href="../css/normalize.css">
+    <title>Administración de Stock</title>
+
+</head>
+
+<body>
+    <!-- Layout principal -->
+    <div class="layout">
+        <!-- Header -->
+        <header class="header">
+            <div class="header__content">
+                <h1 class="header__title">Administración de stock</h1>
+            </div>
+        </header>
+
+
+        <main>
+
+
+
+            <section class="actions">
+                <div class="actions__container">
+                    <button class="button button__primary" id="btnAgregarProducto">
+                        Agregar <br> producto +
+                    </button>
+                    <button class="button button__secondary" id="btnDescargarLista">
+                        Descargar <br> lista
+                    </button>
+                    <button class="button button__secondary" id="btnProductosDefectuosos">
+                        Productos <br> defectuosos
+                    </button>
+                    <button class="button button__secondary" id="btnCercaVencimiento">
+                        Cerca de <br> Vencimientos
+                    </button>
+                    <button class="button button__secondary" id="btnAlertaStockBajo">
+                        Alerta de Stock <br> bajo
+                    </button>
+                </div>
+            </section>
+
+
+            <section class="categorias">
+
+                <div class="categorias__container">
+
+
+                    <!-- --------- categorias se deben generar dinamicamente ------------ -->
+                </div>
+
+            </section>
+
+
+            <section class="busqueda">
+                <div class="busqueda__container">
+                    <input class="busqueda__input" type="text" placeholder="Qué estas buscando?...">
+                </div>
+            </section>
+
+            <section class="productos">
+
+                <div class="productos__container">
+
+                    <div class="productos__item">
+
+
+
+
+
+                    </div>
+
+                </div>
+
+
+            </section>
+
+
+
+
+        </main>
+    </div>
+
+
+    <div class="lightbox" id="lightboxAgregarProducto">
+        <div class="modal">
+            <!-- Encabezado del modal -->
+            <div class="modal__header">
+                <h2 class="modal__title">Agregar nuevo producto</h2>
+                <button class="modal__close" id="btnCerrarModal">&times;</button>
+            </div>
+
+            <!-- Cuerpo del modal -->
+            <form class="modal__body" id="formProducto">
+                <!-- Sección: Información básica -->
+                <section class="section">
+                    <h3 class="section__title">Información básica</h3>
+
+                    <div class="field">
+                        <label class="field__label" for="inputNombre">Nombre del producto</label>
+                        <input type="text" class="field__input" id="inputNombre" placeholder="Ej: Coca Cola 2.25L">
+                    </div>
+
+                    <div class="field">
+                        <label class="field__label" for="inputDescripcion">Descripción</label>
+                        <textarea class="field__textarea" id="inputDescripcion" placeholder="Descripción del producto"
+                            maxlength="45"></textarea>
+                        <div style="text-align: right; margin-top: 0.3em;">
+                            <span style="font-size: 0.8rem; color: var(--color-text-light);"
+                                id="contadorCaracteres">0/45</span>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label class="field__label" for="selectCategoria">Categoría</label>
+                        <select class="field__select" id="selectCategoria">
+                            <option value="">Seleccione una categoría</option>
+                            <option value="crear_nueva">+ Crear nueva categoría</option>
+                        </select>
+                    </div>
+
+                    <div class="field" id="campoNuevaCategoria" style="display: none;">
+                        <label class="field__label" for="inputNuevaCategoria">Nombre de la nueva categoría</label>
+                        <div style="display: flex; gap: 0.5em;">
+                            <input type="text" class="field__input" id="inputNuevaCategoria" placeholder="Ej: Golosinas"
+                                style="flex: 1;">
+                            <button type="button" class="button button__save" id="btnAgregarCategoria"
+                                style="padding: 0.6em 1em;">Agregar</button>
+                            <button type="button" class="button button__cancel" id="btnCancelarCategoria"
+                                style="padding: 0.6em 1em;">Cancelar</button>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label class="field__label" for="inputFoto">Foto del producto</label>
+                        <input type="file" class="field__input field__file" id="inputFoto" accept="image/*">
+                    </div>
+
+                    <div class="field" id="vistaPrevia" style="display: none;">
+                        <label class="field__label">Vista previa</label>
+                        <div
+                            style="width: 100%; height: 200px; border: 1px solid var(--color-border); border-radius: 6px; overflow: hidden; background-color: var(--color-bg); display: flex; align-items: center; justify-content: center;">
+                            <img id="imagenPrevia" src="" alt="Vista previa"
+                                style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label class="field__label" for="selectProveedor">Proveedor</label>
+                        <select class="field__select" id="selectProveedor">
+                            <option value="">Seleccione un proveedor</option>
+                            <option value="proveedor1">Distribuidora Central S.A.</option>
+                            <option value="proveedor2">Mayorista Del Norte</option>
+                            <option value="proveedor3">Comercial La Esperanza</option>
+                            <option value="proveedor4">Abastecedora Regional</option>
+                            <option value="proveedor5">Grupo Logística Sur</option>
+                        </select>
+                    </div>
+                </section>
+
+                <!-- Sección: Unidades y empaque -->
+                <section class="section">
+                    <h3 class="section__title">Unidades y empaque</h3>
+
+                    <div class="field__grid">
+                        <div class="field">
+                            <label class="field__label" for="selectTipoUnidad">Tipo de unidad principal</label>
+                            <select class="field__select" id="selectTipoUnidad">
+                                <option value="unidad">Unidad</option>
+                                <option value="caja">Caja</option>
+                                <option value="fardo">Fardo</option>
+                                <option value="paquete">Paquete</option>
+                                <option value="rollos_por_caja">Rollos por caja</option>
+                                <option value="rollos_por_fardo">Rollos por fardo</option>
+                                <option value="kilos_por_rollo">Kilos por rollo</option>
+                                <option value="peso_variable">Pieza de Peso Variable</option>
+                                <option value="kilos_fardo">Kilos fardo</option>
+                                <option value="kilos_por_caja">Kilos por caja</option>
+                                <option value="kilos_pieza">Kilos pieza</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label class="field__label" for="inputUnidadesPorPack" id="labelUnidadesPorPack">Unidades
+                                por unidad</label>
+                            <input type="number" class="field__input" id="inputUnidadesPorPack" min="1" value="1"
+                                placeholder="Ej: 12">
+                        </div>
+                    </div>
+
+                    <div class="field__grid">
+                        <div class="field">
+                            <label class="field__label" for="inputStockSeguridad">Stock de seguridad</label>
+                            <input type="number" class="field__input" id="inputStockSeguridad" min="0" value="0"
+                                placeholder="Ej: 10">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Sección: Lotes y vencimientos -->
+                <section class="section">
+                    <h3 class="section__title">Lotes y vencimientos</h3>
+
+                    <div class="field">
+                        <button type="button" class="button button__primary" id="btnAgregarLote" style="width: 100%;">
+                            + Agregar lote
+                        </button>
+                    </div>
+
+                    <div class="field" id="campoNuevoLote" style="display: none;">
+                        <div
+                            style="background-color: var(--color-bg); border: 1px solid var(--color-border); border-radius: 8px; padding: 1em;">
+                            <div class="field">
+                                <label class="field__label" for="inputNombreLote">Nombre del lote</label>
+                                <input type="text" class="field__input" id="inputNombreLote"
+                                    placeholder="Ej: LOTE-2025-001">
+                            </div>
+                            <div class="field">
+                                <label class="field__label" for="inputStockLote" id="labelStockLote">Stock de este lote
+                                    (unidades)</label>
+                                <input type="number" class="field__input" id="inputStockLote" min="0" value="0"
+                                    placeholder="Ej: 50">
+                            </div>
+
+                            <div class="field">
+                                <label class="field__label" for="inputStockDefectuosoLote">Stock defectuoso de este
+                                    lote</label>
+                                <input type="number" class="field__input" id="inputStockDefectuosoLote" min="0"
+                                    value="0" placeholder="Ej: 2">
+                            </div>
+
+                            <div class="field">
+                                <label class="field__label" for="inputFechaVencimiento">Fecha de vencimiento</label>
+                                <input type="date" class="field__input" id="inputFechaVencimiento">
+                            </div>
+
+                            <div style="display: flex; gap: 0.5em; margin-top: 0.8em;">
+                                <button type="button" class="button button__save" id="btnGuardarLote"
+                                    style="flex: 1;">Guardar lote</button>
+                                <button type="button" class="button button__cancel" id="btnCancelarLote"
+                                    style="flex: 1;">Cancelar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="listaLotes" style="margin-top: 1em;"></div>
+                </section>
+
+                <!-- Sección: Precios -->
+                <section class="section">
+                    <h3 class="section__title">Precios</h3>
+
+                    <div class="field__grid">
+                        <div class="field">
+                            <label class="field__label" for="inputPrecioPack" id="labelPrecioPack">Precio del pack
+                                completo</label>
+                            <input type="number" class="field__input" id="inputPrecioPack" min="0" step="0.01" value="0"
+                                placeholder="Ej: 12000">
+                        </div>
+
+                        <div class="field">
+                            <label class="field__label" for="inputPrecioUnidad">Precio por unidad suelta (con
+                                recargo)</label>
+                            <input type="number" class="field__input" id="inputPrecioUnidad" min="0" step="0.01"
+                                value="0" placeholder="Ej: 1200">
+                        </div>
+                    </div>
+
+                    <!-- Sección de Precio Mayorista (solo para peso variable) -->
+                    <div id="seccionPrecioMayorista" style="display: none; margin-top: 1.5em;">
+                        <h4
+                            style="font-size: 0.9rem; font-weight: 500; color: var(--color-text-light); margin-bottom: 0.8em; border-top: 1px solid var(--color-border); padding-top: 1em;">
+                            Precio Mayorista (opcional)</h4>
+                        <div class="field__grid">
+                            <div class="field">
+                                <label class="field__label" for="inputPrecioMayoristaDesde">A partir de (Kg)</label>
+                                <input type="number" class="field__input" id="inputPrecioMayoristaDesde" min="0"
+                                    step="0.001" value="0" placeholder="Ej: 10">
+                            </div>
+
+                            <div class="field">
+                                <label class="field__label" for="inputPrecioMayorista">Nuevo Precio por Kilo</label>
+                                <input type="number" class="field__input" id="inputPrecioMayorista" min="0" step="0.01"
+                                    value="0" placeholder="Ej: 8900">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resultado calculado -->
+                    <div class="result">
+                        <p class="result__text" id="resultadoCalculo">
+                            Stock total: <span class="result__highlight">0 unidades</span> (<span
+                                class="result__highlight">0 packs y 0 sueltas</span>) — valor total
+                            estimado: <span class="result__highlight">$0</span>
+                        </p>
+                    </div>
+                </section>
+            </form>
+
+            <!-- Footer del modal -->
+            <div class="modal__footer">
+                <button class="button button__cancel" id="btnCancelar">Cancelar</button>
+                <button type="submit" form="formProducto" class="button button__save" id="btnGuardar">Guardar
+                    producto</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmación para Eliminar Lote -->
+    <div class="lightbox" id="modalConfirmacionLote" style="align-items: center;">
+        <div class="modal" style="max-width: 450px;">
+            <div class="modal__header">
+                <h2 class="modal__title" style="color: var(--color-danger);">Confirmar Eliminación</h2>
+            </div>
+            <div class="modal__body" style="text-align: center;">
+                <p id="mensajeConfirmacionLote"
+                    style="font-size: 1rem; color: var(--color-text-light); line-height: 1.6; white-space: pre-line;">
+                </p>
+            </div>
+            <div class="modal__footer">
+                <button class="button button__cancel" id="btnCancelarConfirmacionLote">Cancelar</button>
+                <button class="button" id="btnAceptarConfirmacionLote"
+                    style="background-color: var(--color-danger);">Eliminar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmación para Eliminar PRODUCTO -->
+    <div class="lightbox" id="modalConfirmacionProducto" style="align-items: center;">
+        <div class="modal" style="max-width: 450px;">
+            <div class="modal__header">
+                <h2 class="modal__title" style="color: var(--color-danger);">Confirmar Eliminación</h2>
+            </div>
+            <div class="modal__body" style="text-align: center;">
+                <p id="mensajeConfirmacionProducto"
+                    style="font-size: 1rem; color: var(--color-text-light); line-height: 1.6; white-space: pre-line;">
+                </p>
+            </div>
+            <div class="modal__footer">
+                <button class="button button__cancel" id="btnCancelarConfirmacionProducto">Cancelar</button>
+                <button class="button" id="btnAceptarConfirmacionProducto"
+                    style="background-color: var(--color-danger);">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Mensaje toast -->
+    <div class="toast" id="toast"></div>
+
+
+    <div class="separador"></div>
+
+    <footer class="footer">
+        Gestion de stock
+    </footer>
+
+
+
+
+
+
+    <script src="../js/stock.js"></script>
+    <script src="../js/buttonFunctions.js"></script>
+
+
+
+
+</body>
+
+</html>

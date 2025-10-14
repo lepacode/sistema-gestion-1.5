@@ -1,0 +1,1005 @@
+/* Importación de la fuente Poppins */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+/* Variables y estilos base */
+:root {
+    --color_primario: #3498db;
+    --color_secundario: #2980b9;
+    --color_fondo: #f4f7f6;
+    --color_borde: #dce4e3;
+    --color_texto: #333333;
+    --color_placeholder: #999999;
+    --color_blanco: #ffffff;
+    --color_exito: #2ecc71;
+    --color_error: #e74c3c;
+    --sombra_caja: 0 4px 15px rgba(0, 0, 0, 0.08);
+    --radio_borde: 8px;
+}
+
+
+
+/* Reseteo y configuración global */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+header {
+    background-color: #3498db;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: .1px;
+    height: 50px;
+    flex-shrink: 0;
+}
+
+.header__titulo {
+    color: white;
+    font-size: 1.1rem;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--color_fondo);
+    color: var(--color_texto);
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    position: relative;
+    padding-bottom: 8em;
+}
+
+.agregarCliente {
+    display: flex;
+    justify-content: center;
+    margin: 2em auto 1em;
+    background-color: #2980b9;
+    color: #fff;
+    border: none;
+    padding: 0.8em 1.5em;
+    cursor: pointer;
+    font-size: .8rem;
+    border-radius: .8em;
+    font-weight: 500;
+    flex-shrink: 0;
+}
+
+
+
+.contenedorFormulario {
+    position: relative;
+
+    width: clamp(100px, 100%, 800px);
+    margin: 0 auto;
+    padding: 0 1em;
+    background-color: var(--color_blanco);
+    border-radius: var(--radio_borde);
+    box-shadow: var(--sombra_caja);
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.7s ease-in-out, opacity 0.5s ease-in-out, padding-top 0.5s ease-in-out, padding-bottom 0.5s ease-in-out, margin-bottom 0.7s ease-in-out;
+    flex-grow: 1;
+}
+
+.contenedorFormulario.visible {
+    max-height: 4000px;
+    /* Más espacio para formularios largos */
+    opacity: 1;
+    padding-top: 2em;
+    padding-bottom: 2em;
+    margin-bottom: 2em;
+}
+
+/* Estructura del formulario con BEM (usando _ como separador) */
+.formularioCliente_titulo {
+    text-align: center;
+    margin-bottom: 1.5em;
+    font-size: 1.8rem;
+    color: var(--color_primario);
+    font-weight: 600;
+}
+
+.formularioCliente_seccion {
+    margin-bottom: 2em;
+    border-top: 1px solid var(--color_borde);
+    padding-top: 1.5em;
+}
+
+.formularioCliente_seccion:first-of-type {
+    border-top: none;
+    padding-top: 0;
+}
+
+.formularioCliente_seccionTitulo {
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-bottom: 1em;
+    padding-bottom: 0.5em;
+    border-bottom: 2px solid var(--color_primario);
+    display: inline-block;
+}
+
+.formularioCliente_campo {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1em;
+}
+
+.formularioCliente_etiqueta {
+    margin-bottom: 0.5em;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.formularioCliente_etiqueta__opcional {
+    font-weight: 400;
+    color: var(--color_placeholder);
+    font-size: 0.8rem;
+    margin-left: 0.5em;
+}
+
+.formularioCliente_entrada,
+.formularioCliente_areatexto {
+    width: 100%;
+    padding: 0.75em;
+    border: 1px solid var(--color_borde);
+    border-radius: var(--radio_borde);
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.formularioCliente_entrada::placeholder,
+.formularioCliente_areatexto::placeholder {
+    color: var(--color_placeholder);
+}
+
+.formularioCliente_entrada:focus,
+.formularioCliente_areatexto:focus {
+    outline: none;
+    border-color: var(--color_primario);
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+}
+
+.formularioCliente_areatexto {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.formularioCliente_botonContenedor {
+    text-align: center;
+    margin-top: 2em;
+}
+
+.formularioCliente_boton {
+    padding: 0.8em 2em;
+    border: none;
+    border-radius: var(--radio_borde);
+    background-color: var(--color_primario);
+    color: var(--color_blanco);
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.formularioCliente_boton:hover {
+    background-color: var(--color_secundario);
+    transform: translateY(-2px);
+}
+
+#notificacion {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.8em 1.5em;
+    border-radius: var(--radio_borde);
+    color: var(--color_blanco);
+    background-color: var(--color_exito);
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.5s ease, bottom 0.5s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+#notificacion.visible {
+    opacity: 1;
+    bottom: 30px;
+}
+
+/* --- ESTILOS PARA LA LISTA DE CLIENTES --- */
+.listaClientesContenedor {
+    width: clamp(100px, 95%, 800px);
+    margin: 2em auto 2em;
+    flex-shrink: 0;
+    min-height: 200px;
+}
+
+.listaClientes_encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1em;
+    flex-wrap: wrap;
+    gap: 1em;
+}
+
+.listaClientes_controles {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+}
+
+.listaClientes_seleccionarTodoLabel {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.listaClientes_botonCopiar {
+    padding: 0.5em 1em;
+    background-color: var(--color_secundario);
+    color: white;
+    border: none;
+    border-radius: var(--radio_borde);
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.listaClientes_botonCopiar:disabled {
+    background-color: #bdc3c7;
+    cursor: not-allowed;
+}
+
+.listaClientes_botonCopiar:not(:disabled):hover {
+    background-color: var(--color_primario);
+}
+
+.listaClientes_encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1em;
+    flex-wrap: wrap;
+    gap: 1em;
+}
+
+.listaClientes_controles {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+}
+
+.listaClientes_seleccionarTodoLabel {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.listaClientes_botonCopiar {
+    padding: 0.5em 1em;
+    background-color: var(--color_secundario);
+    color: white;
+    border: none;
+    border-radius: var(--radio_borde);
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.listaClientes_botonCopiar:disabled {
+    background-color: #bdc3c7;
+    cursor: not-allowed;
+}
+
+.listaClientes_botonCopiar:not(:disabled):hover {
+    background-color: var(--color_primario);
+}
+
+.listaClientes_titulo {
+    font-size: 1.5rem;
+    color: var(--color_texto);
+    margin: 0 auto 0.5em auto;
+    text-align: center;
+}
+
+.listaClientes_busqueda {
+    margin-bottom: 1em;
+    text-align: center;
+}
+
+.listaClientes_input {
+    width: 100%;
+    max-width: 400px;
+    padding: 0.8em 1.2em;
+    border: 2px solid var(--color_borde);
+    border-radius: var(--radio_borde);
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--color_blanco);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.listaClientes_input:focus {
+    outline: none;
+    border-color: var(--color_primario);
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+}
+
+.listaClientes_input::placeholder {
+    color: var(--color_placeholder);
+}
+
+.mensaje-no-resultados {
+    text-align: center;
+    padding: 2em;
+    background-color: #f8f9fa;
+    border-radius: var(--radio_borde);
+    margin: 1em 0;
+    border: 1px solid #dee2e6;
+}
+
+.mensaje-no-resultados p {
+    margin: 0.5em 0;
+    color: #495057;
+}
+
+.mensaje-no-resultados strong {
+    color: var(--color_primario);
+    font-weight: 600;
+}
+
+.clienteCard {
+    background-color: var(--color_blanco);
+    border-radius: var(--radio_borde);
+    margin-bottom: 1em;
+    box-shadow: var(--sombra_caja);
+    overflow: hidden;
+}
+
+.clienteCard_header {
+    padding: 1em;
+    background-color: var(--color_primario);
+    color: var(--color_blanco);
+    cursor: pointer;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.clienteCard_header .clienteCard_nombre {
+    display: block;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.clienteCard_header .clienteCard_subtitulo {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 400;
+    opacity: 0.9;
+    margin-top: 2px;
+}
+
+.clienteCard_headerIcono {
+    transition: transform 0.3s ease;
+}
+
+.clienteCard__abierto .clienteCard_headerIcono {
+    transform: rotate(180deg);
+}
+
+.clienteCard_body {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    padding: 0 1.5em;
+    transition: max-height 0.5s ease, opacity 0.5s ease, padding 0.5s ease;
+}
+
+.clienteCard__abierto .clienteCard_body {
+    max-height: 1500px;
+    /* Suficientemente grande para el contenido */
+    opacity: 1;
+    padding: 1.5em;
+}
+
+.clienteCard_dato {
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+    gap: 0.5em;
+    align-items: center;
+    padding: 0.8em 0;
+    border-bottom: 1px solid var(--color_borde);
+}
+
+.clienteCard_dato:last-of-type {
+    border-bottom: none;
+}
+
+.clienteCard_datoContenido {
+    display: flex;
+    flex-direction: column;
+    max-width: fit-content;
+}
+
+.clienteCard_datoEtiqueta {
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.clienteCard_datoValor {
+    font-size: 0.95rem;
+    color: #555;
+    word-break: break-all;
+}
+
+.clienteCard_botonAccion {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #777;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+}
+
+.clienteCard_botonAccion:hover {
+    color: var(--color_primario);
+}
+
+.clienteCard_campoEdicion {
+    grid-column: 1 / -1;
+    /* Ocupa todo el ancho */
+    padding-bottom: 0.5em;
+}
+
+.clienteCard_inputEdicion {
+    width: 100%;
+    padding: 0.5em;
+    border: 1px solid var(--color_borde);
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 0.9rem;
+}
+
+.clienteCard_inputEdicion:focus {
+    outline: none;
+    border-color: var(--color_primario);
+    box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+}
+
+.clienteCard_edicionBotones {
+    display: flex;
+    gap: 0.5em;
+    margin-top: 0.5em;
+}
+
+.clienteCard_botonGuardar,
+.clienteCard_botonCancelar {
+    padding: 0.5em 1em;
+    border: none;
+    border-radius: 5px;
+    color: var(--color_blanco);
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 500;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.clienteCard_botonGuardar {
+    background-color: var(--color_exito);
+}
+
+.clienteCard_botonGuardar:hover {
+    background-color: #28b463;
+    transform: translateY(-1px);
+}
+
+.clienteCard_botonCancelar {
+    background-color: var(--color_error);
+}
+
+.clienteCard_botonCancelar:hover {
+    background-color: #d63031;
+    transform: translateY(-1px);
+}
+
+.clienteCard_controles {
+    margin-bottom: 1.5em;
+    padding-bottom: 1em;
+    border-bottom: 1px solid var(--color_borde);
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    flex-wrap: wrap;
+}
+
+.clienteCard_copiarControles {
+    margin-top: 1.5em;
+    padding-top: 1em;
+    border-top: 1px solid var(--color_borde);
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    flex-wrap: wrap;
+}
+
+.clienteCard_seleccionarTodoLabel {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    cursor: pointer;
+}
+
+.clienteCard_botonCopiar {
+    padding: 0.6em 1.2em;
+    border: none;
+    border-radius: var(--radio_borde);
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.clienteCard_botonCopiar[disabled] {
+    background-color: #bdc3c7;
+    color: #7f8c8d;
+    cursor: not-allowed;
+}
+
+.clienteCard_botonCopiar:not([disabled]) {
+    background-color: var(--color_secundario);
+    color: var(--color_blanco);
+}
+
+.clienteCard_botonSeleccionar {
+    padding: 0.4em 1em;
+    border: 1px solid var(--color_primario);
+    border-radius: var(--radio_borde);
+    background-color: transparent;
+    color: var(--color_primario);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.clienteCard_botonSeleccionar:hover {
+    background-color: var(--color_primario);
+    color: var(--color_blanco);
+}
+
+.clienteCard_botonSeleccionar.activo {
+    background-color: var(--color_primario);
+    color: var(--color_blanco);
+}
+
+/* --- ESTILOS DEL FOOTER PROFESIONAL --- */
+
+.espacio {
+    background-color: transparent;
+    height: 2px;
+    width: 100%;
+    margin: 3em auto;
+}
+
+.footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    padding: 1em 0;
+    background-color: #003c64;
+    margin-top: auto;
+    padding: 1em 0;
+    text-align: center;
+    margin-top: 10em;
+
+}
+
+.footer_logoTexto {
+    color: #fff;
+}
+
+.footer_texto {
+    color: #fff;
+    padding: 0 1em;
+    font-size: .8rem;
+}
+
+.footer_info {
+    color: #fff;
+}
+
+/* Responsive para móviles */
+@media (max-width: 768px) {
+    .agregarCliente {
+        margin: 1.5em auto 0.5em;
+    }
+
+    .listaClientesContenedor {
+        margin: 1.5em auto 0.5em;
+    }
+
+    .listaClientes_busqueda {
+        margin-bottom: 0.8em;
+    }
+
+}
+
+/* Responsive para móviles muy pequeños */
+@media (max-width: 480px) {
+    .agregarCliente {
+        margin: 1em auto 0.3em;
+    }
+
+    .listaClientesContenedor {
+        margin: 1em auto 0.3em;
+    }
+
+    .listaClientes_busqueda {
+        margin-bottom: 0.6em;
+    }
+}
+
+.clienteCard_pdf {
+    margin-top: 1.5em;
+    padding-top: 1em;
+    border-top: 1px solid var(--color_borde);
+    text-align: center;
+}
+
+.clienteCard_botonPDF {
+    padding: 0.6em 1.2em;
+    border: none;
+    border-radius: var(--radio_borde);
+    background-color: #dc3545;
+    color: var(--color_blanco);
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+}
+
+.clienteCard_botonPDF:hover {
+    background-color: #c82333;
+    transform: translateY(-1px);
+}
+
+/* Estilos para los nuevos campos del formulario */
+.formularioCliente_identificador {
+    display: inline-block;
+    padding: 0.75em;
+    background-color: var(--color_fondo);
+    border: 1px dashed var(--color_borde);
+    border-radius: var(--radio_borde);
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    color: var(--color_secundario);
+    font-size: 1.1rem;
+    min-height: 48px;
+    /* Misma altura que los inputs */
+}
+
+.formularioCliente_boton--secundario {
+    padding: 0.6em 1.5em;
+    border: 1px solid var(--color_primario);
+    border-radius: var(--radio_borde);
+    background-color: transparent;
+    color: var(--color_primario);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 0.5em;
+    align-self: flex-start;
+    /* Alinear a la izquierda */
+}
+
+.formularioCliente_boton--secundario:hover {
+    background-color: var(--color_primario);
+    color: var(--color_blanco);
+    transform: translateY(-1px);
+}
+
+/* Ajuste para el contenedor de redes sociales */
+#redes_sociales_contenedor .formularioCliente_campo:last-child {
+    margin-bottom: 0;
+}
+
+
+
+.clientebuttons {
+    display: flex;
+    flex-direction: column;
+    width: clamp(100px, 90%, 600px);
+    margin: 0 auto;
+    gap: .5em;
+}
+
+.clienteitem {
+    width: 100%;
+    border: none;
+    padding: .5em 0;
+    background-color: #419dff;
+    color: #fff;
+    border-radius: .5em;
+    cursor: pointer;
+}
+
+.clienteitem.activo {
+    background-color: var(--color_secundario);
+    transform: translateY(-2px);
+    box-shadow: var(--sombra_caja);
+}
+
+.cliente__contenido {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.4s ease-out, opacity 0.3s ease-out, margin-top 0.4s ease-out;
+    display: flex;
+    flex-direction: column;
+    gap: .5em;
+}
+
+.cliente__contenido--visible {
+    margin-top: .75em;
+    max-height: 200px;
+    /* Altura suficiente para los inputs */
+    opacity: 1;
+}
+
+.inputcondicion {
+    width: 100%;
+    padding: .5em;
+    border-radius: .5em;
+    border: none;
+    border: 1px solid #69a5cd;
+}
+
+
+
+
+
+
+
+.clienteCard_header_iconos {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+}
+
+.clienteCard_botonEliminar {
+    color: var(--color_blanco);
+    padding: 0.2em;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+}
+
+.clienteCard_botonEliminar:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: var(--color_blanco);
+    /* Mantener el color blanco */
+}
+
+@keyframes highlight-animation {
+    0% {
+        background-color: var(--color_primario);
+    }
+
+    50% {
+        background-color: #f1c40f;
+        /* Amarillo para resaltar */
+    }
+
+    100% {
+        background-color: var(--color_primario);
+    }
+}
+
+.clienteCard_header--highlight {
+    animation: highlight-animation 2s ease-in-out;
+}
+
+/* Botón para cerrar el formulario */
+.formularioCliente_botonCerrar {
+    position: absolute;
+    top: 0.8em;
+    right: 1em;
+    background: transparent;
+    border: none;
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--color_placeholder);
+    cursor: pointer;
+    line-height: 1;
+    padding: 0;
+    transition: color 0.2s ease;
+}
+
+.formularioCliente_botonCerrar:hover {
+    color: var(--color_error);
+}
+
+/* ===== MODAL DE CONFIRMACIÓN ===== */
+.modalConfirmacion {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    backdrop-filter: blur(2px);
+}
+
+.modalConfirmacion.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modalConfirmacion_contenido {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 450px;
+    width: 90%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    transform: translateY(-50px);
+    transition: transform 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.modalConfirmacion.visible .modalConfirmacion_contenido {
+    transform: translateY(0);
+}
+
+.modalConfirmacion_icono {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.modalConfirmacion_icono svg {
+    color: var(--color_primario, #007bff);
+    filter: drop-shadow(0 2px 4px rgba(0, 123, 255, 0.3));
+}
+
+.modalConfirmacion_titulo {
+    color: var(--color_texto, #333);
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0 0 15px 0;
+    background: linear-gradient(135deg, var(--color_primario, #007bff), var(--color_secundario, #6c757d));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.modalConfirmacion_mensaje {
+    color: var(--color_texto_secundario, #666);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 0 0 30px 0;
+    white-space: pre-line;
+}
+
+.modalConfirmacion_botones {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 25px;
+}
+
+.modalConfirmacion_boton {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 120px;
+    position: relative;
+    overflow: hidden;
+}
+
+.modalConfirmacion_boton:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.modalConfirmacion_boton:hover:before {
+    left: 100%;
+}
+
+.modalConfirmacion_boton--cancelar {
+    background: linear-gradient(135deg, #e9ecef 0%, #dee2e6 100%);
+    color: #495057;
+    border: 2px solid #ced4da;
+}
+
+.modalConfirmacion_boton--cancelar:hover {
+    background: linear-gradient(135deg, #dee2e6 0%, #ced4da 100%);
+    color: #343a40;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(108, 117, 125, 0.3);
+}
+
+.modalConfirmacion_boton--confirmar {
+    background: linear-gradient(135deg, var(--color_primario, #007bff) 0%, var(--color_accento, #0056b3) 100%);
+    color: white;
+    border: 2px solid var(--color_primario, #007bff);
+}
+
+.modalConfirmacion_boton--confirmar:hover {
+    background: linear-gradient(135deg, var(--color_accento, #0056b3) 0%, var(--color_primario, #007bff) 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 123, 255, 0.4);
+}
+
+.modalConfirmacion_boton:active {
+    transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .modalConfirmacion_contenido {
+        padding: 30px 25px;
+        margin: 20px;
+    }
+
+    .modalConfirmacion_titulo {
+        font-size: 1.3rem;
+    }
+
+    .modalConfirmacion_mensaje {
+        font-size: 0.9rem;
+    }
+
+    .modalConfirmacion_botones {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .modalConfirmacion_boton {
+        padding: 15px 25px;
+        font-size: 0.9rem;
+    }
+}

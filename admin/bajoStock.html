@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Bajo Stock</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+        :root {
+            --color-primario: #1976d2;
+            --color-fondo: #f5f5f5;
+            --color-blanco: #ffffff;
+            --color-texto: #333333;
+            --color-texto-secundario: #666666;
+            --color-alerta: #f44336;
+            --color-advertencia: #ff9800;
+            --color-exito: #4caf50;
+            --fuente-principal: 'Poppins', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--fuente-principal);
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            font-size: clamp(0.9rem, 1vw, 1rem);
+        }
+
+        .encabezado {
+            background-color: var(--color-primario);
+            color: var(--color-blanco);
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .encabezado__boton {
+            background-color: transparent;
+            border: 2px solid var(--color-blanco);
+            color: var(--color-blanco);
+            padding: 0.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: var(--fuente-principal);
+            text-decoration: none;
+            font-size: 0.8rem;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .encabezado__boton:hover {
+            background-color: var(--color-blanco);
+            color: var(--color-primario);
+        }
+
+        .encabezado__titulo {
+            font-size: .9rem;
+            font-weight: 600;
+        }
+
+        .contenedor {
+            width: clamp(300px, 90%, 1200px);
+            margin: 2rem auto;
+        }
+
+        .lista {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .producto {
+            background-color: var(--color-blanco);
+            border-radius: 8px;
+            padding: 1.25rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: box-shadow 0.3s;
+        }
+
+        .producto:hover {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .producto__encabezado {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--color-fondo);
+        }
+
+        .producto__nombre {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--color-texto);
+        }
+
+        .producto__stockTotal {
+            font-size: 0.9rem;
+            color: var(--color-texto-secundario);
+            background-color: #ffebee;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            border-left: 4px solid var(--color-alerta);
+        }
+
+        .producto__stockTotal__valor {
+            font-weight: 600;
+            color: var(--color-alerta);
+        }
+
+
+        .producto__stockSeguridad {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--color-texto-secundario);
+        }
+
+        .producto__stockSeguridad__etiqueta {
+            font-weight: 500;
+        }
+
+        .producto__stockSeguridad__valor {
+            background-color: var(--color-fondo);
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-weight: 600;
+            color: var(--color-primario);
+        }
+
+        .lotes {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .lote {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem;
+            background-color: var(--color-fondo);
+            border-radius: 6px;
+            transition: background-color 0.3s;
+        }
+
+        .lote:hover {
+            background-color: #e8e8e8;
+        }
+
+        .lote__info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .lote__nombre {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--color-texto);
+        }
+
+        .lote__stock {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .lote__stock__etiqueta {
+            font-size: 0.85rem;
+            color: var(--color-texto-secundario);
+        }
+
+        .lote__stock__valor {
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+        }
+
+        .lote__stock__valor__bajo {
+            background-color: #ffebee;
+            color: var(--color-alerta);
+        }
+
+        .lote__stock__valor__medio {
+            background-color: #fff3e0;
+            color: var(--color-advertencia);
+        }
+
+        .lote__stock__valor__normal {
+            background-color: #e8f5e9;
+            color: #4caf50;
+        }
+
+        .sinDatos {
+            text-align: center;
+            padding: 3rem;
+            color: var(--color-texto-secundario);
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="encabezado">
+        <a href="stock.html" class="encabezado__boton">← Volver a Stock</a>
+        <h1 class="encabezado__titulo">Gestión de Bajo Stock</h1>
+    </header>
+
+    <main class="contenedor">
+        <div class="lista" id="listaProductos">
+            <!-- Los productos se cargarán aquí dinámicamente -->
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const contenedor = document.getElementById('listaProductos');
+
+            // 1. Cargar productos desde localStorage
+            const productosGuardados = localStorage.getItem('productosStock');
+            const todosLosProductos = productosGuardados ? JSON.parse(productosGuardados) : [];
+
+            // 2. Filtrar productos con bajo stock
+            const productosConBajoStock = todosLosProductos.map(producto => {
+                // Calcular el stock total sumando el stock de todos los lotes
+                const stockTotal = producto.lotes.reduce((total, lote) => total + lote.stock, 0);
+                return {
+                    ...producto,
+                    stockTotal // Añadimos el stock total al objeto para usarlo después
+                };
+            }).filter(producto => {
+                // Nos quedamos solo con los productos cuyo stock total es menor al de seguridad
+                // y que tengan un stock de seguridad mayor a 0 para evitar alertas innecesarias.
+                return producto.stockTotal < producto.stockSeguridad && producto.stockSeguridad > 0;
+            });
+
+            renderizarProductos(productosConBajoStock);
+        });
+
+        function determinarClaseStock(stock, stockTotal, stockSeguridad) {
+            // Esta función ahora colorea el stock de cada lote en relación al stock de seguridad total.
+            // Un lote con pocas unidades puede ser crítico si el stock total ya es bajo.
+            const umbralBajo = stockSeguridad * 0.5;
+            const umbralMedio = stockSeguridad;
+
+            if (stockTotal < umbralBajo) {
+                return 'lote__stock__valor__bajo';
+            } else if (stockTotal < umbralMedio) {
+                return 'lote__stock__valor__medio';
+            } else {
+                return 'lote__stock__valor__normal';
+            }
+        }
+
+        function renderizarProductos(productos) {
+            const contenedor = document.getElementById('listaProductos');
+
+            if (productos.length === 0) {
+                contenedor.innerHTML = '<div class="sinDatos">¡Excelente! No hay productos con alerta de bajo stock.</div>';
+                return;
+            }
+
+            contenedor.innerHTML = productos.map(producto => `
+        <article class="producto">
+          <div class="producto__encabezado">
+            <div>
+                <h2 class="producto__nombre">${producto.nombre}</h2>
+                <div class="producto__stockTotal">
+                    Stock Total: <span class="producto__stockTotal__valor">${producto.stockTotal}</span> / ${producto.stockSeguridad} (seguridad)
+                </div>
+            </div>
+          </div>
+          <div class="lotes">
+            ${producto.lotes.map(lote => `
+              <div class="lote">
+                <div class="lote__info">
+                  <span class="lote__nombre">Lote: ${lote.nombre}</span>
+                </div>
+                <div class="lote__stock">
+                  <span class="lote__stock__etiqueta">Stock:</span>
+                  <span class="lote__stock__valor ${determinarClaseStock(lote.stock, producto.stockTotal, producto.stockSeguridad)}">
+                    ${lote.stock}
+                  </span>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </article>
+      `).join('');
+        };
+    </script>
+</body>
+
+</html>

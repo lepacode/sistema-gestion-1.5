@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/stockDefectuoso.css">
+
+    <title>Productos Defectuosos</title>
+
+</head>
+
+<body>
+    <header class="encabezado">
+        <a href="stock.html" class="encabezado__volver">← Volver a Stock</a>
+        <h1 class="encabezado__titulo">Productos Defectuosos</h1>
+    </header>
+
+    <main class="principal">
+        <!-- El contenido se generará dinámicamente -->
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const contenedorPrincipal = document.querySelector('.principal');
+
+            // 1. Cargar productos desde localStorage
+            const productosGuardados = localStorage.getItem('productosStock');
+            const productos = productosGuardados ? JSON.parse(productosGuardados) : [];
+
+            // 2. Filtrar productos que tienen lotes defectuosos
+            const productosConDefectuosos = productos.map(producto => {
+                const lotesDefectuosos = producto.lotes.filter(lote => lote.defectuoso > 0);
+                return {
+                    ...producto,
+                    lotesDefectuosos
+                };
+            }).filter(producto => producto.lotesDefectuosos.length > 0);
+
+            // 3. Renderizar la lista
+            contenedorPrincipal.innerHTML = ''; // Limpiar el contenido estático
+
+            if (productosConDefectuosos.length === 0) {
+                contenedorPrincipal.innerHTML = '<p style="text-align: center; font-size: 1.1rem; color: var(--color-gris);">¡Felicidades! No hay productos con stock defectuoso.</p>';
+                return;
+            }
+
+            productosConDefectuosos.forEach(producto => {
+                const article = document.createElement('article');
+                article.className = 'producto';
+
+                // Generar el HTML para cada lote defectuoso
+                const lotesHTML = producto.lotesDefectuosos.map(lote => `
+                    <div class="producto__detalles">
+                        <div class="producto__info">
+                            <span class="producto__etiqueta">Lote:</span>
+                            <span class="producto__valor">${lote.nombre}</span>
+                        </div>
+                        <div class="producto__info">
+                            <span class="producto__etiqueta">Defectuosos:</span>
+                            <span class="producto__cantidad">${lote.defectuoso} unidades</span>
+                        </div>
+                    </div>
+                `).join('');
+
+                article.innerHTML = `
+                    <div class="producto__cabecera">
+                        <h2 class="producto__titulo">${producto.nombre}</h2>
+                        <button class="producto__boton" data-proveedor="${producto.proveedorNombre}">Contactar</button>
+                    </div>
+                    ${lotesHTML}
+                `;
+
+                contenedorPrincipal.appendChild(article);
+            });
+
+            // 4. Agregar funcionalidad a los botones "Contactar"
+            document.querySelectorAll('.producto__boton').forEach(boton => {
+                boton.addEventListener('click', function () {
+                    const productoTitulo = this.closest('.producto').querySelector('.producto__titulo').textContent;
+                    const proveedor = this.dataset.proveedor;
+                    alert(`Contactando al proveedor "${proveedor}" por el producto "${productoTitulo}".`);
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
